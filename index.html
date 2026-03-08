@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f1115">
+    <title>Personal Productivity AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="brand">
+                <div class="logo"></div>
+                <h2>FocusAI</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-view="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    Dashboard
+                </li>
+                <li data-view="tasks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                    Tasks
+                </li>
+                <li data-view="focus">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Focus Mode
+                </li>
+                <li data-view="reports">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    Reports
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="greeting">
+                    <h1 id="greeting-text">Good morning, Daniyal</h1>
+                    <p id="date-text">Monday, October 12</p>
+                </div>
+                <!-- NLP Input -->
+                <div class="ai-input-wrapper">
+                    <button class="voice-btn" id="voice-btn" title="Speak to Voice Agent">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+                    </button>
+                    <input type="text" id="ai-task-input" placeholder="✨ Add a task or ask the AI... (e.g., 'Finish project by Friday')">
+                    <button class="ai-submit-btn" id="ai-submit-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                    <!-- Settings Button -->
+                    <button class="settings-btn" id="settings-btn" title="Settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="view-dashboard" class="view-section active">
+                <div class="stats-row">
+                    <div class="stat-card glass-panel">
+                        <h3>Tasks Completed</h3>
+                        <p class="stat-value" id="stat-completed">0</p>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <h3>Productivity Score</h3>
+                        <p class="stat-value" id="stat-score">0%</p>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">Today's Priorities</h3>
+                <div class="task-list" id="priorities-list">
+                    <!-- Tasks will be injected here -->
+                </div>
+            </section>
+
+            <!-- Tasks View -->
+            <section id="view-tasks" class="view-section">
+                <div class="view-header">
+                    <h2>All Tasks</h2>
+                    <button class="primary-btn" id="add-task-btn">+ New Task</button>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <div class="task-list full-list" id="all-tasks-list">
+                    <!-- All tasks injected here -->
+                </div>
+            </section>
+            
+            <!-- Focus View -->
+            <section id="view-focus" class="view-section">
+                <div class="focus-container glass-panel">
+                    <h2 id="focus-task-title">Ready to focus?</h2>
+                    <div class="timer-display" id="focus-timer">25:00</div>
+                    <div class="timer-controls">
+                        <button class="primary-btn" id="start-focus-btn">Start Session</button>
+                        <button class="secondary-btn" id="stop-focus-btn" style="display:none;">Stop</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Panel: Schedule -->
+        <aside class="schedule-panel glass-panel">
+            <h3 class="panel-title">Today's Schedule</h3>
+            <div class="timeline" id="daily-timeline">
+                <!-- Timeline items injected here -->
+            </div>
+        </aside>
+
+        <!-- Modal Overlay -->
+        <div class="modal-overlay" id="task-modal" style="display: none;">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h3 id="modal-title">Add New Task</h3>
+                    <button class="close-btn" id="close-modal-btn">&times;</button>
+                </div>
+                <form id="task-form">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="task-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select id="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Deadline</label>
+                            <input type="datetime-local" id="task-deadline">
+                        </div>
+                        <div class="form-group">
+                            <label>Duration (mins)</label>
+                            <input type="number" id="task-duration" value="60" min="5">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="task-category">
+                            <option value="work">Work</option>
+                            <option value="personal">Personal</option>
+                            <option value="learning">Learning</option>
+                            <option value="project">Project</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="primary-btn full-width">Save Task</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Settings Modal Overlay -->
+        <div class="modal-overlay" id="settings-modal" style="display: none;">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h3>Settings</h3>
+                    <button class="close-btn" id="close-settings-btn">&times;</button>
+                </div>
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label>OpenAI API Key (Optional)</label>
+                        <input type="password" id="openai-api-key" placeholder="sk-..." autocomplete="off">
+                        <small>Used for advanced NLP task creation and smart scheduling.</small>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Work Start Time</label>
+                            <input type="time" id="work-start" value="09:00">
+                        </div>
+                        <div class="form-group">
+                            <label>Work End Time</label>
+                            <input type="time" id="work-end" value="18:00">
+                        </div>
+                    </div>
+                    <button type="submit" class="primary-btn full-width">Save Settings</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script src="js/nlp.js"></script>
+    <script src="js/scheduler.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
